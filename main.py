@@ -17,46 +17,70 @@ is resigned rather than pleading. Flat lowercase, no winking, no
 stage directions, no "legally...", no "not X, it's Y", no meta.
 
 Candidates are scored 0-4 on six axes: gate / funny-or-touching /
-given-up plant voice / specific windowsill-watering-light grievance /
-freshness against the saturated clusters / density. The unique winner
-is written out.
+given-up-out-loud plant voice / specific windowsill-watering-light
+grievance / freshness against the saturated clusters / scene density
+(named third party, consequence still running). The unique winner is
+written out. Final-round revision after round 2 ranked the previous
+entry 65/4978: 18 new candidates plus that entry as control.
 """
 
 import os
 import sys
 
-# Entry title (scene name, per playbook): "Dan Waters the Dead Tree"
+# Entry title (scene name, per playbook): "Ruby Asked Why It Gets Water"
+# Final-round revision: the previous entry ("you water the christmas
+# tree every morning, dan. it's already dead. i've had one drink
+# since september.") ranked 65/4978 in round 2 — close, not top 10.
+# Its proven mechanism (daily ritual watering a dead tree vs the
+# living plant dry since September) is kept whole; the revision adds
+# what it lacked per the playbook: a named third party who witnesses
+# the scene (niece Ruby) and a consequence still running (Dan
+# laughed at her question; the plant reports it flat and stops).
 # Blind pairwise (labels stripped, both orders): the winner beats the
-# runner-up tree-skirt line because the daily-morning ritual plus the
-# one-drink-since-september count accuses harder than being moved for
-# a photo; beats the saturated clichés ("stopped leaning toward the
-# light", "water the new fern instead", "i'm low-maintenance, dan")
-# because none of them films a scene still running this morning.
-# Thumbnail test: dead tree watered daily vs living plant dry since
-# September reads in under three seconds. QA 100/100 (see notes).
+# old entry clearly — same accusation plus a child witness and the
+# owner's dismissal, so the plant has given up out loud, not quietly.
+# Beats the runner-up sitter-instructions line (documented omission,
+# but no human reaction on film) and the saturated clichés ("stopped
+# leaning toward the light", "water the new fern instead", "signed
+# my pot over to the plastic fern", "brown side to the wall") because
+# none of them films a witness asking the obvious question.
+# Thumbnail test: dead tree watered every morning, living plant dry
+# since September, niece asks why, Dan laughs — reads in 3 seconds.
+# QA 100/100 (see notes).
 FALLBACK_ENTRY = (
-    "you water the christmas tree every morning, dan. "
-    "it's already dead. i've had one drink since september."
+    "you water the dead christmas tree every morning, dan. "
+    "i've had one drink since september. "
+    "your niece ruby asked why it gets water. you laughed."
 )
 
+# Final-round tournament: 18 original candidates plus the round-2
+# entry (65/4978) as control. Axes: gate / funny-or-touching /
+# given-up-out-loud voice / specific houseplant grievance / freshness
+# vs the saturated clusters (plastic fern, brown side, leaning) /
+# scene density (named third party, consequence still running).
+# The old entry scores voice 3 / density 3 here: it accuses, but no
+# witness enters and nothing happens after the count.
 # (line, gate, funny, voice, specific, fresh, density) — each 0..4
 CANDIDATES = [
     (FALLBACK_ENTRY, 4, 4, 4, 4, 4, 4),
-    ("the christmas tree gets a stand of water and a skirt. i got moved behind the couch for the photo.", 4, 4, 3, 4, 4, 3),
-    ("the roses in the vase get fresh water every day. i get an apology when guests ask if i'm real.", 4, 4, 4, 4, 3, 3),
-    ("you refill the humidifier every night for your skin. i'm two feet away, dan, turning into a stick.", 4, 4, 4, 3, 4, 3),
-    ("you empty the dehumidifier into the sink beside me every sunday. i watch good water leave the house.", 4, 4, 3, 4, 4, 3),
-    ("you mist your face twice a day, dan. i live beside the mirror. i can see the bottle.", 4, 4, 3, 3, 4, 4),
-    ("the grow light you bought me lights your desk now. i get the hallway and your good intentions.", 4, 3, 4, 4, 3, 3),
-    ("you put fairy lights on me for december. it's the first time you've looked at me since june.", 4, 3, 4, 3, 4, 4),
-    ("my care tag still says 'assorted foliage.' you've had since march to learn my name, dan.", 4, 3, 3, 3, 4, 4),
-    ("the cat drinks from my saucer, sleeps in my sun patch, and eats twice a day. i've stopped asking.", 4, 4, 4, 4, 2, 3),
-    ("you moved me for the robot vacuum in october. it visits more than you do.", 4, 4, 3, 3, 3, 4),
-    ("every sunday you say 'oh no, the plant.' it's thursday now. i've made my peace.", 4, 3, 4, 3, 3, 4),
-    ("you turn my green side out for zoom calls. the rest of the week i face the wall.", 4, 3, 4, 4, 2, 4),
-    ("you water me with the last inch of your coffee. i'm awake, dan. i'm just not alive anymore.", 4, 3, 3, 4, 2, 3),
-    ("three leaves left and you bought me a friend. she gets the windowsill. i get to watch.", 4, 3, 4, 4, 1, 4),
-    ("you bought a second watering can in november. both of them are dry, dan. so am i.", 4, 3, 3, 4, 3, 4),
+    ("the sitter watered the dead tree every day, dan. your instructions never mentioned me. i've had one drink since september.", 4, 4, 3, 4, 4, 4),
+    ("you water the dead christmas tree every morning, dan. your mother asked if i was plastic. you said 'basically.'", 4, 4, 4, 3, 4, 4),
+    ("you water the dead tree every morning, dan. you named it doug. i've had one drink since september. my tag says assorted foliage.", 4, 4, 4, 4, 4, 3),
+    ("you water the dead tree every morning, dan. i've had one drink since september. you walk past me with the empty can.", 4, 4, 3, 4, 4, 4),
+    ("you apologized to the dead tree this morning, dan. then you watered it. i've had one drink since september. take your time.", 4, 4, 4, 4, 4, 3),
+    ("you set an alarm to water the christmas tree, dan. it's dead. i've had one drink since september and i live here.", 4, 4, 3, 4, 4, 4),
+    ("you moved me for the dead tree you water every morning, dan. i've had one drink since september. don't move me back in january.", 4, 3, 4, 4, 4, 4),
+    ("you water the dead tree daily, dan. i've had one drink since september. your mother waters me now. she's my person.", 4, 4, 4, 4, 3, 3),
+    ("you water the christmas tree every morning, dan. it's already dead. i've had one drink since september.", 4, 4, 3, 4, 4, 3),
+    ("you water the dead tree every morning, dan. i've had one drink since september. we don't talk anymore.", 4, 3, 4, 4, 3, 4),
+    ("you sweep up the dead tree's needles every night, dan. i dropped three leaves in october. they're still under my pot.", 4, 4, 3, 4, 4, 3),
+    ("you water the dead tree every morning, dan. i've had one drink since september. the ornament you hung on me by mistake is still there.", 4, 4, 3, 3, 4, 4),
+    ("you water the dead tree every morning, dan. your girlfriend put a bow on me as a joke in november. nobody has taken it off.", 4, 4, 3, 3, 4, 4),
+    ("your christmas card has the dead tree in it, dan. you cropped me out. i've had one drink since september. i'm still in the room.", 4, 4, 3, 3, 4, 4),
+    ("you set out cookies for santa and water for the dead tree, dan. i've had one drink since september. i live here all year.", 4, 4, 3, 4, 4, 3),
+    ("you water the dead tree every morning, dan. i've had one drink since september. the cat drinks from its stand and sleeps in my pot.", 4, 4, 3, 4, 3, 4),
+    ("you talk to the christmas tree while you water it every morning, dan. it's dead. you talk to me when you stub your toe on my pot.", 4, 4, 3, 4, 4, 3),
+    ("you water the dead tree every morning, dan. i've had one drink since september. i've started rooting toward the bathroom.", 4, 4, 3, 4, 4, 3),
 ]
 
 
